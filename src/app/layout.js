@@ -4,6 +4,23 @@ import "./globals.css";
 import "./App.css";
 import "bootstrap/dist/css/bootstrap.css";
 
+// GitHub Pages cannot set response headers. These meta tags are the
+// available substitute. frame-ancestors, HSTS, X-Frame-Options,
+// nosniff, and Permissions-Policy are ignored in meta tags.
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "frame-src https://embed.figma.com https://www.figma.com https://www.covenantsg.com",
+  "form-action 'self'",
+  "upgrade-insecure-requests",
+].join("; ");
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -17,6 +34,10 @@ const geistMono = Geist_Mono({
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
+      <head>
+        <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy} />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <nav className="site-nav">
           <ul className="site-nav__list">
