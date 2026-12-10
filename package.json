@@ -16,7 +16,7 @@
     "next": "15.5.29",
     "react": "^19.0.0",
     "react-bootstrap": "^2.10.8",
-    "react-dom": "^19.0.0",
+    "react-dom": "^19.3.1",
     "typed.js": "^2.1.0"
   },
   "devDependencies": {
