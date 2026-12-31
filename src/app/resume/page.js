@@ -1,19 +1,26 @@
-'use client';
+import { site } from "../../data/site";
 
-const resumeUrl = '/public/Matthew-Arceo-Resume.pdf';
+export const metadata = {
+  title: "Resume | Matthew Arceo",
+};
 
 export default function ResumePage() {
-  const handleOpen = () => {
-    window.open(resumeUrl, '_blank', 'noopener,noreferrer');
-  };
-
   return (
-    <main className="container my-5 text-center resume-page">
-      <h1>Resume</h1>
+    <main className="section resume-page">
+      <div className="section__heading">
+        <p className="eyebrow">Background</p>
+        <h1>Resume</h1>
+        <p>Open the PDF to view my resume.</p>
+      </div>
       <p>
-        <button type="button" className="btn btn-primary" onClick={handleOpen}>
+        <a
+          className="btn btn--primary"
+          href={site.resumePath}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           View my Resume
-        </button>
+        </a>
       </p>
     </main>
   );
